@@ -1,0 +1,79 @@
+Vídeos públicos
+Retorne todos os vídeos com visibilidade pública.
+def publicos(self) -> QuerySet['Video']
+
+Vídeos privados
+Retorne todos os vídeos privados.
+def privados(self) -> QuerySet['Video']
+
+Vídeos de um canal (por canal_youtube_id)
+Retorne todos os vídeos de um canal específico informado pelo youtube_id do canal.
+def videos_do_canal(self, canal_youtube_id: str) -> QuerySet['Video']
+
+Vídeos de uma playlist (por playlist_youtube_id)
+Retorne todos os vídeos vinculados a uma playlist específica (por youtube_id).
+def videos_da_playlist(self, playlist_youtube_id: str) -> QuerySet['Video']
+
+Vídeos sem playlist
+Retorne vídeos que não pertencem a nenhuma playlist.
+def sem_playlist(self) -> QuerySet['Video']
+
+Vídeos por categoria (nome)
+Retorne vídeos associados a uma categoria (pelo nome).
+def videos_da_categoria(self, categoria_nome: str) -> QuerySet['Video']
+
+Vídeos com qualidade mínima
+Retorne vídeos com qualidade_px maior ou igual a um valor mínimo.
+def com_qualidade_minima(self, qualidade_min_px: int) -> QuerySet['Video']
+
+Vídeos postados em intervalo de datas
+Retorne vídeos postados entre inicio e fim (inclusive).
+def postados_entre(self, inicio: date, fim: date) -> QuerySet['Video']
+
+Top N por likes (opcionalmente só públicos)
+Retorne os N vídeos com mais likes, podendo filtrar apenas públicos.
+def top_por_likes(self, n: int = 10, somente_publicos: bool = True) -> QuerySet['Video']
+
+Top N por comentários
+Retorne os N vídeos com mais comentários.
+def top_por_comentarios(self, n: int = 10) -> QuerySet['Video']
+
+Vídeos com dislikes acima de um limiar
+Retorne vídeos cujo número de dislikes é maior que um valor mínimo.
+def dislikes_maior_que(self, minimo: int) -> QuerySet['Video']
+
+Vídeos com taxa de dislike mínima
+Retorne vídeos cuja taxa dislikes/likes seja maior ou igual a taxa_min, ignorando vídeos com poucos likes (likes_min).
+def com_taxa_dislike_minima(self, taxa_min: float, likes_min: int = 1000) -> QuerySet['Video']
+
+Buscar vídeos por termo em palavras_chave
+Retorne vídeos que contenham o termo informado dentro do campo palavras_chave.
+def buscar_por_palavra_chave(self, termo: str) -> QuerySet['Video']
+
+Ranking de canais por quantidade de vídeos
+Gere um ranking dos canais pela contagem de vídeos. Retorne pares (canal_nome, total_videos).
+def ranking_canais_por_qtd_videos(self, limit: int = 10) -> List['str', 'int']
+
+Ranking de canais por soma de likes
+Gere um ranking dos canais pela soma total de likes em seus vídeos. Retorne (canal_nome, total_likes).
+def ranking_canais_por_soma_likes(self, limit: int = 10) -> List['str', 'int']
+
+Ranking de canais por média de comentários
+Gere um ranking dos canais pela média de comentários dos vídeos. Retorne (canal_nome, media_comentarios).
+def ranking_canais_por_media_comentarios(self, limit: int = 10) -> List['str', 'float']
+
+Estatísticas por qualidade (px)
+Para cada qualidade (qualidade_px), retorne (qualidade_px, total_videos, likes_medio).
+def stats_por_qualidade(self) -> List['int', 'int', 'float']
+
+Estatísticas por idioma
+Para cada idioma, retorne (idioma, total_videos, comentarios_medio).
+def stats_por_idioma(self) -> List['str', 'int', 'float']
+
+Top categorias por número de vídeos
+Retorne as categorias mais usadas, como (categoria_nome, total_videos).
+def top_categorias_por_videos(self, n: int = 10) -> List['str', 'int']
+
+Top vídeos por engajamento
+Defina engajamento como likes + comentarios + salvos e retorne os N vídeos mais engajados (opcionalmente só públicos).
+def top_por_engajamento(self, n: int = 20, somente_publicos: bool = True) -> QuerySet['Video']
